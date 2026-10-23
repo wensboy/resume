@@ -1,0 +1,118 @@
+{
+    "template": "default",
+    "header": {
+        "name": "xxxx",
+        "phone": "xxxxxxxxxxx",
+        "email": "xxxx@example.com",
+        "github": "https://github.com/xxxx",
+        "blog": "https://xxxx.com/"
+    },
+    "information": {
+        "gender": "xx",
+        "graduate": "xxxx",
+        "major": "xxxx",
+        "job": [
+            "xxxx_1",
+            "xxxx_2",
+            "xxxx_3"
+        ]
+    },
+    "education": [
+        {
+            "start_time": "xxxx.x",
+            "end_time": "xxxx.x",
+            "university": "xxxxxxxx",
+            "degree": "xxxxx",
+            "gpa-rank": "xx%",
+            "gpa": "x.x/x.x"
+        }
+    ],
+    "experience": [
+        {
+            "start_time": "xxxx.xx",
+            "end_time": "xxxx.xx",
+            "company_logo": "res://logo/xxxx.svg",
+            "company": "xxxxxxxx",
+            "department": "xxxx",
+            "job": "xxxxxxxx",
+            "responsibility": {
+                "label": "xxxx",
+                "content": "xxxxxxxx"
+            },
+            "details": [
+                "xxxxxxxx",
+                "xxxxxxxx",
+                "xxxxxxxx",
+                "xxxxxxxx"
+            ]
+        },
+        {
+            "start_time": "xxxx.xx",
+            "end_time": "xxxx.xx",
+            "company_logo": "res://logo/xxxx.svg",
+            "logo_wide": true,
+            "company": "xxxxxxxx",
+            "department": "xxxx",
+            "job": "xxxxxxxx",
+            "responsibility": {
+                "label": "xxxx",
+                "content": "xxxxxxxx"
+            },
+            "details": [
+                "xxxxxxxx",
+                "xxxxxxxx",
+                "xxxxxxxx",
+                "xxxxxxxx"
+            ]
+        }
+    ],
+    "project": [
+        {
+            "name": "xxxx",
+            "start_time": "xxxx.xx",
+            "end_time": "xxxx.xx",
+            "job": "xxxx",
+            "tech": {
+                "label": "xxxx",
+                "content": "xxxxxxxx"
+            },
+            "description": "xxxxxxxx",
+            "details": [
+                {
+                    "label": "xxxx",
+                    "content": "xxxxxxxx"
+                },
+                {
+                    "label": "xxxx",
+                    "content": "xxxxxxxx"
+                },
+                {
+                    "label": "xxxx",
+                    "content": "xxxxxxxx"
+                },
+                {
+                    "label": "xxxx",
+                    "content": "xxxxxxxx"
+                }
+            ]
+        }
+    ],
+    "skill": [
+        {
+            "label": "xx",
+            "content": "xxxxxxxx"
+        },
+        {
+            "label": "xx",
+            "content": "xxxxxxxx"
+        },
+        {
+            "label": "xx",
+            "content": "xxxxxxxx"
+        },
+        {
+            "label": "xx",
+            "content": "xxxxxxxx"
+        }
+    ]
+}

@@ -1,0 +1,397 @@
+/* 西文优先 Times New Roman, 中文回退微软雅黑; 雅黑自带拉丁字形,
+   缺 Times New Roman 时整体落到雅黑, 不会出现字形缺失(问号) */
+:root {
+  --font-family:
+    "Times New Roman", "Microsoft YaHei", "Microsoft YaHei UI",
+    "Noto Sans CJK SC", sans-serif;
+}
+
+/* 基础样式重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 主体样式 */
+body {
+  font-family: var(--font-family);
+  color: #333;
+  line-height: 1.6;
+  background-color: #fff;
+  font-size: 14px;
+}
+
+/* 容器样式 */
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 30px;
+}
+
+/* 头部个人信息 */
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-size: 2.25em;
+  line-height: 1.2;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.contact-info {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.contact-item img {
+  width: 18px;
+  height: 18px;
+}
+
+.contact-separator {
+  margin: 0 10px;
+  color: #666;
+}
+
+/* 章节标题 */
+.section {
+  margin-bottom: 25px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: bold;
+  padding-bottom: 3px;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #eee;
+  line-height: 1.225;
+}
+
+.section-title img,
+.section-title svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* 主标题图标统一为蓝色 */
+.section-title svg {
+  color: #1a73e8;
+  flex-shrink: 0;
+}
+
+/* 列表样式 */
+.section ul {
+  padding-left: 30px;
+  margin: 0;
+}
+
+.section li {
+  margin: 2px 0;
+  font-size: 14px;
+}
+
+.section li p {
+  margin: 2px 0;
+  font-size: 14px;
+}
+
+/* 链接样式 */
+a {
+  color: #333;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* 项目和实习经历的特殊样式 */
+.experience-item {
+  margin-bottom: 10px;
+}
+
+.experience-title {
+  font-weight: bold;
+  margin-bottom: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.experience-description {
+  margin-left: 0;
+  color: #555;
+}
+
+/* 公司名称前的品牌图标, 不改变 span 原有布局, 仅自身与文字中部对齐 */
+.company-logo {
+  height: 1em; /* 随字号自适应, 屏幕与打印均匹配 */
+  width: auto;
+  margin-right: 4px;
+  /* 相对基线偏移, 使图标中心与相邻文字视觉中心齐平 */
+  vertical-align: -0.125em;
+}
+
+/* 宽幅品牌图标 (宽高比大), 降低高度以平衡与方形图标的视觉重量 */
+.company-logo--wide {
+  height: 0.8em;
+  vertical-align: baseline; /* 高度减半后, 基线对齐即为视觉居中 */
+}
+
+/* 独立完成标识样式 */
+.independent-tag {
+  font-size: 12px;
+  color: #666;
+  font-weight: normal;
+  margin-right: 15px;
+}
+
+.skills-list {
+  list-style: none;
+  padding-left: 30px;
+}
+
+/* 技能评级样式 - 修复圆点位置 */
+.skill-item {
+  display: flex;
+  align-items: flex-start;
+  margin: 5px 0;
+  padding-left: 10px;
+  position: relative;
+}
+
+.skill-item::before {
+  content: "•";
+  position: absolute;
+  left: -9px;
+  top: 0;
+  color: #000;
+  font-size: 1em;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+.skill-name {
+  min-width: 150px;
+}
+
+.skill-rating {
+  margin-left: 10px;
+  font-family: monospace;
+  color: #f39c12;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+
+  .contact-info {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .contact-separator {
+    display: none;
+  }
+
+  .section-title {
+    font-size: 18px;
+  }
+
+  .section-title img,
+  .section-title svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* 打印样式 - 强制单页优化 */
+@media print {
+  body {
+    font-size: 13px; /* 恢复到合理大小 */
+    line-height: 1.35; /* 适中的行高 */
+  }
+
+  .container {
+    padding: 10px; /* 适中的内边距 */
+    max-width: none;
+    margin: 0;
+  }
+
+  .header {
+    margin-bottom: 15px; /* 适中的头部间距 */
+  }
+
+  .header h1 {
+    font-size: 1.7em; /* 保持标题突出 */
+    margin-bottom: 8px;
+  }
+
+  .section {
+    break-inside: auto; /* 允许section内分页，避免强制换页 */
+    margin-bottom: 16px; /* 适中的section间距 */
+    page-break-inside: auto; /* 兼容性设置 */
+  }
+
+  .section-title {
+    break-after: avoid;
+    font-size: 15px; /* 保持section标题可读性 */
+    margin-bottom: 8px; /* 适中的标题下边距 */
+    padding-bottom: 2px;
+  }
+
+  .section-title img,
+  .section-title svg {
+    width: 18px; /* 合理的图标尺寸 */
+    height: 18px;
+  }
+
+  .section-title svg {
+    color: #1a73e8;
+  }
+
+  .section ul {
+    padding-left: 20px; /* 合理的列表缩进 */
+  }
+
+  .section li {
+    margin: 1px 0; /* 紧凑但不过分的列表项间距 */
+    font-size: 13px;
+  }
+
+  .section li p {
+    margin: 1px 0;
+    font-size: 13px;
+  }
+
+  .experience-item {
+    margin-bottom: 6px; /* 紧凑的项目间距 */
+  }
+
+  .experience-title {
+    margin-bottom: 3px;
+    font-size: 13px;
+  }
+
+  .experience-description {
+    font-size: 12px; /* 项目描述稍小但可读 */
+    line-height: 1.3;
+  }
+
+  .experience-description p {
+    margin: 1.5px 0; /* 段落间距紧凑但清晰 */
+    font-size: 12px;
+  }
+
+  .experience-description em {
+    font-size: 11px; /* 技术栈信息可以稍小 */
+    line-height: 1.25;
+  }
+
+  .skill-item {
+    margin: 2.5px 0; /* 技能项间距适中 */
+  }
+
+  .skill-item::before {
+    line-height: 1.35; /* 与打印时行高一致 */
+    font-size: 1em; /* 圆点大小合理 */
+  }
+
+  .skill-name {
+    font-size: 12px; /* 技能描述稍小节省空间 */
+    line-height: 1.3;
+  }
+
+  .skills-list {
+    padding-left: 20px;
+  }
+
+  .contact-info {
+    flex-direction: row;
+    justify-content: center;
+    font-size: 11px; /* 联系信息可以小一点 */
+  }
+
+  .contact-separator {
+    display: inline;
+  }
+
+  .independent-tag {
+    color: #666;
+    font-size: 10px; /* 标签可以小一点 */
+  }
+
+  a {
+    color: #0066cc !important;
+    text-decoration: underline !important;
+  }
+
+  /* 页面设置 - 平衡空间利用 */
+  @page {
+    margin: 0.45in; /* 平衡的页边距 */
+    size: A4;
+  }
+
+  /* 确保内容紧凑 */
+  html,
+  body {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* 避免在关键位置分页 */
+  .experience-title {
+    page-break-after: avoid;
+  }
+
+  .section-title {
+    page-break-after: avoid;
+  }
+}
+/* 针对个人信息条目的等宽适配 */
+.personal-info-grid {
+  display: grid;
+  /* 自动分为四列，每列等宽 */
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  padding-left: 0;
+}
+
+.personal-info-item {
+  list-style: none;
+  text-align: left;
+  white-space: nowrap; /* 避免文字在极端窄屏下换行错位 */
+}
+
+/* 移动端适配：改为两列或一列 */
+@media (max-width: 600px) {
+  .personal-info-grid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 5px;
+  }
+}
+
+.edu-course-list {
+  margin-top: 4px;
+  color: #555;
+  list-style: none; /* 移除专业课程前的默认圆点，使其更像描述段落 */
+  display: block;
+}

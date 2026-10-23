@@ -1,0 +1,81 @@
+{
+  "name": "resume-ss",
+  "version": "1.0.0",
+  "private": true,
+  "description": "简单个人求职简历模板",
+  "main": "src/index.js",
+  "scripts": {
+    "build": "node src/index.js",
+    "pdf": "node src/index.js --output=pdf",
+    "check": "node src/index.js --output=headless",
+    "test": "node --test src/test/*.test.js"
+  },
+  "build": {
+    "dirs": {
+      "dist": "dist",
+      "temp": "dist/.tmp"
+    },
+    "resource": {
+      "protocol": "res",
+      "defaultTemplate": "default",
+      "templateEntry": "index.html",
+      "exclude": ["schema.json"],
+      "namespaces": {
+        "template": "src/template",
+        "assets": "src/assets/public",
+        "logo": "src/assets/private",
+        "data": "src/static"
+      }
+    },
+    "render": {
+      "sanitize": true,
+      "waitForFonts": true,
+      "waitForImages": true,
+      "readyTimeout": 5000,
+      "tempFile": ".__render_{name}.html"
+    },
+    "browserPool": {
+      "type": "chromium",
+      "launch": {
+        "headless": true,
+        "executablePath": "${CHROMIUM_PATH}",
+        "args": ["--no-sandbox", "--disable-setuid-sandbox"]
+      },
+      "size": 2,
+      "maxPagesPerBrowser": 2,
+      "idleTimeout": 30000,
+      "acquireTimeout": 60000
+    },
+    "output": {
+      "pdf": {
+        "filename": "{name}.pdf",
+        "page": {
+          "waitUntil": "networkidle",
+          "timeout": 30000
+        },
+        "pdf": {
+          "format": "A4",
+          "printBackground": true,
+          "margin": {
+            "top": "20px",
+            "right": "20px",
+            "bottom": "20px",
+            "left": "20px"
+          }
+        }
+      },
+      "headless": {
+        "repeat": 3,
+        "page": {
+          "waitUntil": "networkidle",
+          "timeout": 30000
+        }
+      }
+    }
+  },
+  "author": "wensboy",
+  "license": "ISC",
+  "dependencies": {
+    "playwright": "^1.48.0"
+  }
+}

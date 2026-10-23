@@ -1,0 +1,6 @@
+node_modules/
+dist/
+/src/static/*.json
+/src/assets/private/
+!/src/static/schema.json
+!/src/static/example.json

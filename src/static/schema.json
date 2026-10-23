@@ -1,0 +1,310 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "resume-data-schema",
+  "title": "简历数据文件",
+  "description": "src/static/*.json 的结构定义。每个数据文件对应一份同名产物 dist/<文件名>.pdf。本文件仅作结构说明, 不参与构建(见 package.json#build.resource.exclude)。渲染约定: 任意 content / details 文本中的 **双星号** 会被渲染为加粗; 数据中直接书写 HTML 标签会被转义为纯文本。资源一律用 res://<namespace>/<路径> 引用。",
+  "$comment": "字段含义以 description 为准。examples 均为虚构示例, 只用于说明格式, 与任何真实个人或公司无关。",
+  "type": "object",
+  "required": [
+    "header",
+    "information",
+    "education",
+    "experience",
+    "project",
+    "skill"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "template": {
+      "type": "string",
+      "description": "可选。指定使用的模板, 对应 src/template/ 下的目录名; 缺省时用 package.json#build.resource.defaultTemplate, 构建时用 --template=xxx 可统一覆盖",
+      "examples": ["default"]
+    },
+    "header": {
+      "type": "object",
+      "description": "头部区域: 姓名与联系方式, 渲染在页面顶端居中",
+      "required": ["name", "phone", "email"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "姓名。同时用作 <title> 与页面主标题 <h1>",
+          "examples": ["张三"]
+        },
+        "phone": {
+          "type": "string",
+          "description": "手机号, 纯文本展示",
+          "examples": ["13800138000"]
+        },
+        "email": {
+          "type": "string",
+          "description": "邮箱, 纯文本展示",
+          "examples": ["zhangsan@example.com"]
+        },
+        "github": {
+          "type": "string",
+          "description": "GitHub 主页, 渲染为 Github 超链接(链接文字固定为 Github)",
+          "examples": ["https://github.com/example"]
+        },
+        "blog": {
+          "type": "string",
+          "description": "博客地址, 渲染为 Blog 超链接(链接文字固定为 Blog)",
+          "examples": ["https://example.github.io/"]
+        }
+      }
+    },
+
+    "information": {
+      "type": "object",
+      "description": "个人信息栏, 渲染为一行四列等宽栅格",
+      "required": ["gender", "graduate", "major", "job"],
+      "additionalProperties": false,
+      "properties": {
+        "gender": {
+          "type": "string",
+          "description": "性别",
+          "examples": ["男"]
+        },
+        "graduate": {
+          "type": "string",
+          "description": "毕业年份",
+          "examples": ["2025"]
+        },
+        "major": {
+          "type": "string",
+          "description": "专业",
+          "examples": ["软件工程"]
+        },
+        "job": {
+          "type": "array",
+          "description": "求职意向。模板使用 join:\"|\" 过滤器拼接, 渲染为 a|b|c 的形式, 分隔符由模板决定而非数据",
+          "items": { "type": "string" },
+          "minItems": 1,
+          "examples": [["后端开发", "全栈开发", "Agent 开发"]]
+        }
+      }
+    },
+
+    "education": {
+      "type": "array",
+      "description": "教育经历, 每个元素渲染为一个条目(学校 + GPA 标签)",
+      "items": {
+        "type": "object",
+        "required": ["university"],
+        "additionalProperties": false,
+        "properties": {
+          "start_time": {
+            "type": "string",
+            "description": "入学时间, 自由文本, 不做格式校验",
+            "examples": ["2021.9"]
+          },
+          "end_time": {
+            "type": "string",
+            "description": "毕业时间",
+            "examples": ["2025.6"]
+          },
+          "university": {
+            "type": "string",
+            "description": "学校名称, 与起止时间、学历拼接为「学校 (学历: 起始 - 结束)」",
+            "examples": ["示例大学"]
+          },
+          "degree": {
+            "type": "string",
+            "description": "学历层次",
+            "examples": ["本科"]
+          },
+          "gpa-rank": {
+            "type": "string",
+            "description": "GPA 排名百分位。键名含连字符, 模板中写作 {{gpa-rank}}, 渲染为「GPA (前20%): 3.8/4.0」",
+            "examples": ["20%"]
+          },
+          "gpa": {
+            "type": "string",
+            "description": "GPA 数值, 保留原样不做计算",
+            "examples": ["3.8/4.0"]
+          }
+        }
+      }
+    },
+
+    "experience": {
+      "type": "array",
+      "description": "实习/工作经历, 按数组顺序渲染, 相邻条目之间自动插入 <br /> 分隔",
+      "items": {
+        "type": "object",
+        "required": ["company", "job", "responsibility", "details"],
+        "additionalProperties": false,
+        "properties": {
+          "start_time": {
+            "type": "string",
+            "description": "开始时间",
+            "examples": ["2024.07"]
+          },
+          "end_time": {
+            "type": "string",
+            "description": "结束时间",
+            "examples": ["2024.09"]
+          },
+          "company_logo": {
+            "type": "string",
+            "description": "Logo 的 res:// 引用。真实公司 logo 放 src/assets/private/(已被 .gitignore 排除, 不随仓库公开); 省略该字段则不渲染 logo; 引用指向的文件缺失时该 <img> 会被整块剔除, 不影响排版",
+            "examples": ["res://logo/example-logo.svg"]
+          },
+          "logo_wide": {
+            "type": "boolean",
+            "default": false,
+            "description": "宽幅 Logo 开关。Logo 宽高比大于 2 时置 true, 会附加 company-logo--wide 类把图标高度从 1em 降到 0.8em, 避免视觉重量超过方形图标"
+          },
+          "company": {
+            "type": "string",
+            "description": "公司名称",
+            "examples": ["某某科技有限公司"]
+          },
+          "department": {
+            "type": "string",
+            "description": "部门, 与公司名以「 - 」拼接展示",
+            "examples": ["平台研发部"]
+          },
+          "job": {
+            "type": "string",
+            "description": "职位/角色, 显示在右上角的时间标签内, 与起止时间同行",
+            "examples": ["后端开发实习生"]
+          },
+          "responsibility": {
+            "type": "object",
+            "description": "核心职责, 渲染为一条加粗段落",
+            "required": ["label", "content"],
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string",
+                "description": "标签名, 模板会自动补冒号, 所以此处不要写冒号",
+                "examples": ["核心职责"]
+              },
+              "content": {
+                "type": "string",
+                "description": "职责概述, 支持 **加粗**",
+                "examples": [
+                  "负责某业务平台服务端的日常开发与维护, 参与需求评审与技术方案设计."
+                ]
+              }
+            }
+          },
+          "details": {
+            "type": "array",
+            "description": "职责明细, 每项渲染为一个以「- 」开头的段落, 支持 **加粗**",
+            "items": { "type": "string" },
+            "examples": [
+              [
+                "参与某模块的接口设计与实现, 接口平均响应时间降低 30%.",
+                "重构某服务的数据同步链路, 通过**异步批量处理**降低数据库写入压力."
+              ]
+            ]
+          }
+        }
+      }
+    },
+
+    "project": {
+      "type": "array",
+      "description": "项目经历, 结构类似 experience",
+      "items": {
+        "type": "object",
+        "required": ["name", "tech", "details"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "项目名称",
+            "examples": ["Demo-Agent"]
+          },
+          "start_time": {
+            "type": "string",
+            "examples": ["2024.10"]
+          },
+          "end_time": {
+            "type": "string",
+            "examples": ["2024.12"]
+          },
+          "job": {
+            "type": "string",
+            "description": "担任角色, 显示在右上角时间标签内",
+            "examples": ["独立开发"]
+          },
+          "tech": {
+            "type": "object",
+            "description": "技术栈, 渲染为一行斜体(<em>)",
+            "required": ["label", "content"],
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string",
+                "description": "标签名, 模板自动补冒号",
+                "examples": ["主要技术"]
+              },
+              "content": {
+                "type": "string",
+                "description": "技术栈内容",
+                "examples": ["TypeScript, Node.js, SQLite, Redis"]
+              }
+            }
+          },
+          "description": {
+            "type": "string",
+            "description": "项目简介, 渲染为一行斜体(<em>)",
+            "examples": [
+              "一个用于演示的自动化代理项目, 支持配置化任务编排与执行结果回传."
+            ]
+          },
+          "details": {
+            "type": "array",
+            "description": "项目亮点, 每项渲染为「- 标签: 内容」, 其中标签为加粗",
+            "items": {
+              "type": "object",
+              "required": ["label", "content"],
+              "additionalProperties": false,
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "description": "亮点标题, 渲染为加粗, 模板自动补冒号",
+                  "examples": ["任务编排"]
+                },
+                "content": {
+                  "type": "string",
+                  "description": "亮点说明, 支持 **加粗**",
+                  "examples": [
+                    "基于**声明式配置**描述任务流程, 支持串行与并行两种执行模式, 重复配置工作量减少约一半."
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "skill": {
+      "type": "array",
+      "description": "专业技能, 每项渲染为一行「分类: 描述」",
+      "items": {
+        "type": "object",
+        "required": ["label", "content"],
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "技能分类, 渲染为加粗, 模板自动补冒号",
+            "examples": ["后端"]
+          },
+          "content": {
+            "type": "string",
+            "description": "技能描述, 支持 **加粗**",
+            "examples": [
+              "熟悉 Node.js 与常见后端组件的使用场景, 具备 **Linux 环境**下的开发与排障经验."
+            ]
+          }
+        }
+      }
+    }
+  }
+}
